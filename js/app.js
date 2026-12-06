@@ -3,7 +3,10 @@ let order,opts,answers,cur,end,tick;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function show(id){["intro","test","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id))}
 // Fixed split of the 150-question pool into 3 tests of 50 (diagrams dealt evenly first)
-function testIds(t){const f=[],x=[];QUESTIONS.forEach((q,i)=>(q.fig?f:x).push(i));
+// Test 4 = the 50 questions appended after the base pool (js/pool3.js)
+const BASE=window.POOL3_START;
+function testIds(t){if(t===3)return QUESTIONS.map((_,i)=>i).filter(i=>i>=BASE);
+  const f=[],x=[];QUESTIONS.slice(0,BASE).forEach((q,i)=>(q.fig?f:x).push(i));
   return [...f,...x].filter((_,k)=>k%3===t)}
 document.querySelectorAll(".start").forEach(btn=>btn.onclick=()=>{
   const t=+btn.dataset.t;window.curTest=t+1;
