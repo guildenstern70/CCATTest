@@ -1,0 +1,13 @@
+.vscode/
+.idea/
+.DS_Store
+node_modules/
+dist/
+build/
+.env
+.env.*
+*.log
+npm-debug.log*
+coverage/
+*.swp
+Thumbs.db
