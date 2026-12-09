@@ -15,3 +15,5 @@ h1{margin-top:0}.btn{background:#2f5bea;color:#fff;border:0;border-radius:8px;pa
 .rev li{padding:6px 10px;border-radius:6px;border:1px solid #ddd;margin:4px 0;list-style:none}
 .rev ul{padding:0}.tag{font-size:.8rem;font-weight:700}.exp{background:#f6f7fb;padding:8px 10px;border-radius:6px;margin-top:8px}
 .hidden{display:none}
+.cmp-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:.98rem;background:#fff}
+.cmp-table td{border:1px solid #d5dbe8;padding:8px 12px;width:50%}
