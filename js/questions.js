@@ -16,7 +16,7 @@ const QUESTIONS = [
 {q:"7 workers can finish a job in 12 days. How many days would 4 workers need, working at the same rate?",o:["16","18","20","21","24"],a:3,e:"Total work = 84 worker-days; 84 ÷ 4 = 21 days."},
 {q:"What letter comes next? A, C, F, J, O, ?",o:["S","T","U","V","W"],a:2,e:"Steps of +2, +3, +4, +5, then +6: O (15) + 6 = U (21)."},
 {q:"What letter comes next? Z, X, V, T, R, ?",o:["O","P","Q","N","S"],a:1,e:"Skip one letter each time going backward: R → P."},
-{q:"What number comes next? 1, 2, 6, 24, 120, ?",o:["240","360","600","720","840"],a:3,e:"Multiply by 2, 3, 4, 5, then 6: 120 × 6 = 720."},
+{q:"What would be the next letter in the following series? Y, E, U, I, Q, M, ?",o:["U","M","S","A","D"],a:1,e:"Two interleaved series: odd positions decrease by 4 (Y, U, Q → M) while even positions increase by 4 (E, I, M)."},
 {q:"What is 12 × 15?",o:["150","170","180","190","200"],a:2,e:"12 × 15 = 180."},
 {q:"John is 4 years older than Mary. In 6 years, the sum of their ages will be 36. How old is Mary now?",o:["8","10","12","14","16"],a:1,e:"Let Mary = M, John = M+4. In 6 years: (M+6) + (M+10) = 36, so M = 10."},
 {q:"A car uses 8 liters of fuel per 100 km. How much fuel does it need for 250 km?",o:["16 liters","18 liters","20 liters","22 liters","25 liters"],a:2,e:"2.5 × 8 = 20 liters."},
