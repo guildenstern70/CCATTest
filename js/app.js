@@ -29,12 +29,14 @@ function render(){
   opts[cur].forEach((k,pos)=>{const b=document.createElement("button");b.className="opt"+(answers[cur]===k?" sel":"");
     b.textContent=String.fromCharCode(65+pos)+". "+q.o[k];
     b.onclick=()=>{answers[cur]=k;render()};$("opts").appendChild(b)});
-  $("prev").disabled=cur===0;$("next").textContent=cur===order.length-1?"Finish":"Next";
+  $("prev").disabled=cur===0;$("next").disabled=answers[cur]===null;$("next").textContent=cur===order.length-1?"Finish":"Next";
+  const firstUn=answers.indexOf(null);
   $("grid").innerHTML="";order.forEach((_,i)=>{const b=document.createElement("button");b.textContent=i+1;
+    b.disabled=firstUn!==-1&&i>firstUn;
     b.className=(answers[i]!==null?"ans ":"")+(i===cur?"cur":"");b.onclick=()=>{cur=i;render()};$("grid").appendChild(b)});
 }
 $("prev").onclick=()=>{cur--;render()};
-$("next").onclick=()=>{if(cur===order.length-1)confirmFinish();else{cur++;render()}};
+$("next").onclick=()=>{if(answers[cur]===null)return;if(cur===order.length-1)confirmFinish();else{cur++;render()}};
 $("finish").onclick=confirmFinish;
 function confirmFinish(){const un=answers.filter(a=>a===null).length;
   if(!un||confirm(`${un} question(s) unanswered. Finish the test?`))finish()}
